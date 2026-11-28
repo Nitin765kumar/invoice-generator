@@ -1,0 +1,33 @@
+from ..extensions import db
+from .mixins import TimestampMixin
+
+
+class Business(TimestampMixin, db.Model):
+    __tablename__ = "businesses"
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(150), nullable=False)
+    gstin = db.Column(db.String(15))
+    pan = db.Column(db.String(10))
+    address_line1 = db.Column(db.String(200))
+    address_line2 = db.Column(db.String(200))
+    city = db.Column(db.String(100))
+    state_code = db.Column(db.String(2))  # GST state code, jaise "09" = Uttar Pradesh
+    pincode = db.Column(db.String(6))
+    phone = db.Column(db.String(20))
+    email = db.Column(db.String(255))
+    invoice_prefix = db.Column(db.String(10), nullable=False, default="INV")
+
+    # Soft delete: row hatate nahi, bas deleted_at bhar dete hain (retention ke liye).
+    deleted_at = db.Column(db.DateTime(timezone=True))
+
+    members = db.relationship(
+        "BusinessMember", back_populates="business", cascade="all, delete-orphan"
+    )
+
+    @property
+    def is_deleted(self):
+        return self.deleted_at is not None
+
+    def __repr__(self):
+        return f"<Business {self.name}>"

@@ -20,6 +20,7 @@ def create_app(config_class=Config):
     csrf.init_app(app)
     login_manager.init_app(app)
 
+    from . import models  # noqa: F401  (models register hone ke liye zaroori)
     from .blueprints.main import main_bp
 
     app.register_blueprint(main_bp)
