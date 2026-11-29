@@ -1,0 +1,10 @@
+{% extends "layouts/auth.html" %}
+{% block title %}{{ code }} {{ name }} · {{ app_name }}{% endblock %}
+{% block content %}
+<div class="text-center">
+  <div class="display-3 fw-bold text-primary">{{ code }}</div>
+  <h1 class="h4 mb-2">{{ name }}</h1>
+  <p class="text-secondary mb-4">{{ description }}</p>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">Back to home</a>
+</div>
+{% endblock %}

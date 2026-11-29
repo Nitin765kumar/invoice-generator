@@ -1,15 +1,13 @@
-{% extends "base.html" %}
+{% extends "layouts/auth.html" %}
+{% block title %}{{ app_name }}{% endblock %}
 {% block content %}
-<div class="card shadow-sm">
-  <div class="card-body p-4 text-center">
-    <h1 class="h3 mb-3">Invoice Generator</h1>
-    <p class="text-muted">Create GST invoices, track payments, and manage your business.</p>
-    {% if current_user.is_authenticated %}
-      <a class="btn btn-primary" href="{{ url_for('main.dashboard') }}">Go to dashboard</a>
-    {% else %}
-      <a class="btn btn-primary me-2" href="{{ url_for('auth.login') }}">Log in</a>
-      <a class="btn btn-outline-primary" href="{{ url_for('auth.register') }}">Create account</a>
-    {% endif %}
-  </div>
-</div>
+<h1 class="h2 fw-bold mb-2">Welcome</h1>
+<p class="text-secondary mb-4">Create GST invoices, track payments, and manage your business.</p>
+
+{% if current_user.is_authenticated %}
+  <a class="btn btn-primary w-100" href="{{ url_for('main.dashboard') }}">Go to dashboard</a>
+{% else %}
+  <a class="btn btn-primary w-100 mb-2" href="{{ url_for('auth.login') }}">Log in</a>
+  <a class="btn btn-outline-primary w-100" href="{{ url_for('auth.register') }}">Create account</a>
+{% endif %}
 {% endblock %}

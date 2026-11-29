@@ -1,19 +1,71 @@
-{% extends "base.html" %}
-{% block title %}Dashboard{% endblock %}
+{% extends "layouts/app.html" %}
+{% block title %}Dashboard · {{ app_name }}{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
 {% block content %}
-<div class="card shadow-sm">
-  <div class="card-body p-4">
-    <h1 class="h4">Dashboard</h1>
-    <p>Welcome, {{ current_user.name }}.</p>
-    <ul>
-      {% for membership in current_user.memberships %}
-        <li>{{ membership.business.name }} ({{ membership.role }})</li>
-      {% endfor %}
-    </ul>
-    <form method="post" action="{{ url_for('auth.logout') }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      <button type="submit" class="btn btn-outline-secondary">Log out</button>
-    </form>
+{% set membership = current_user.memberships | first %}
+
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">Welcome, {{ current_user.name.split(' ')[0] }}</h1>
+  <p class="text-secondary mb-0">Here is a quick look at your workspace.</p>
+</div>
+
+<div class="row g-4">
+  <div class="col-12 col-xl-8">
+    <div class="card">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-2">Getting started</h2>
+
+        <div class="step-item done">
+          <i class="bi bi-check-circle-fill step-icon"></i>
+          <div>
+            <div class="fw-semibold">Create your account</div>
+            <div class="text-secondary small">Your account and business are ready.</div>
+          </div>
+        </div>
+
+        <div class="step-item">
+          <i class="bi bi-circle step-icon"></i>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">Complete your business profile</div>
+            <div class="text-secondary small">GSTIN, address and invoice details.</div>
+          </div>
+          <span class="badge text-bg-light border">Coming soon</span>
+        </div>
+
+        <div class="step-item">
+          <i class="bi bi-circle step-icon"></i>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">Add your first customer</div>
+            <div class="text-secondary small">Save customer details for faster invoicing.</div>
+          </div>
+          <span class="badge text-bg-light border">Coming soon</span>
+        </div>
+
+        <div class="step-item">
+          <i class="bi bi-circle step-icon"></i>
+          <div class="flex-grow-1">
+            <div class="fw-semibold">Create your first invoice</div>
+            <div class="text-secondary small">Build, preview and download a GST invoice.</div>
+          </div>
+          <span class="badge text-bg-light border">Coming soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-xl-4">
+    <div class="card">
+      <div class="card-body p-4">
+        <h2 class="h5 fw-bold mb-3">Your business</h2>
+        {% if membership %}
+          <div class="fw-semibold fs-5">{{ membership.business.name }}</div>
+          <span class="badge text-bg-primary mt-2">{{ membership.role | capitalize }}</span>
+        {% else %}
+          <p class="text-secondary mb-0">No business found.</p>
+        {% endif %}
+      </div>
+    </div>
   </div>
 </div>
 {% endblock %}

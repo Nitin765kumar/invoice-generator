@@ -8,6 +8,8 @@ load_dotenv()  # .env file ki values environment variables mein load karta hai
 class Config:
     """Normal (development) settings."""
 
+    APP_NAME = "Invoice Generator"
+
     SECRET_KEY = os.environ.get("SECRET_KEY")
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False

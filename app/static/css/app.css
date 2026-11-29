@@ -1,0 +1,317 @@
+/* ==========================================================
+   Design system: blue and white SaaS look
+   ========================================================== */
+:root {
+  /* Colors */
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-500: #3b82f6;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+  --navy-900: #0b1b3b;
+  --navy-800: #10244d;
+  --ink-900: #0f172a;
+  --ink-600: #475569;
+  --ink-400: #94a3b8;
+  --line: #e2e8f0;
+  --surface: #f6f8fc;
+
+  /* Shape */
+  --radius: 14px;
+  --sidebar-w: 264px;
+
+  /* Bootstrap ke variables ko hamare colors se jodte hain */
+  --bs-primary: #2563eb;
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-link-color: #2563eb;
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: #1d4ed8;
+  --bs-link-hover-color-rgb: 29, 78, 216;
+  --bs-body-bg: #f6f8fc;
+  --bs-body-color: #0f172a;
+  --bs-border-color: #e2e8f0;
+  --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+body {
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Buttons, forms, cards ---------- */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+}
+.btn-primary {
+  --bs-btn-bg: var(--brand-600);
+  --bs-btn-border-color: var(--brand-600);
+  --bs-btn-hover-bg: var(--brand-700);
+  --bs-btn-hover-border-color: var(--brand-700);
+  --bs-btn-active-bg: #1e40af;
+  --bs-btn-active-border-color: #1e40af;
+  --bs-btn-disabled-bg: var(--brand-600);
+  --bs-btn-disabled-border-color: var(--brand-600);
+  --bs-btn-focus-shadow-rgb: 37, 99, 235;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-600);
+  --bs-btn-border-color: var(--brand-600);
+  --bs-btn-hover-bg: var(--brand-600);
+  --bs-btn-hover-border-color: var(--brand-600);
+  --bs-btn-active-bg: var(--brand-700);
+  --bs-btn-active-border-color: var(--brand-700);
+  --bs-btn-focus-shadow-rgb: 37, 99, 235;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--ink-600);
+}
+.form-control,
+.form-select {
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  border-color: #cbd5e1;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+/* ---------- App shell: sidebar + main ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.app-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile par sidebar slide-in menu (offcanvas) hota hai */
+.app-sidebar {
+  --bs-offcanvas-width: 280px;
+  --bs-offcanvas-bg: var(--navy-900);
+  --bs-offcanvas-color: #cbd5e1;
+}
+.app-sidebar .offcanvas-header {
+  padding-bottom: 0;
+}
+
+/* Desktop par sidebar hamesha dikhta hai */
+@media (min-width: 992px) {
+  .app-sidebar-col {
+    flex: 0 0 var(--sidebar-w);
+    width: var(--sidebar-w);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, var(--navy-900), var(--navy-800));
+  }
+}
+
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.side-brand:hover {
+  color: #fff;
+}
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand-600);
+  color: #fff;
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+.side-business {
+  margin: 0.25rem 1rem 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+}
+.side-label {
+  padding: 0.9rem 1.5rem 0.35rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+.side-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 2px 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.side-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+.side-link.active {
+  background: var(--brand-600);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+.side-link.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.side-link.disabled:hover {
+  background: transparent;
+  color: #cbd5e1;
+}
+.badge-soon {
+  margin-left: auto;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+}
+
+/* ---------- Top bar ---------- */
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1.25rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-title {
+  font-weight: 700;
+  color: var(--ink-900);
+}
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem 0.25rem 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand-100);
+  color: var(--brand-700);
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+@media (min-width: 992px) {
+  .app-content {
+    padding: 2rem 2rem 3rem;
+  }
+}
+
+/* ---------- Getting started list ---------- */
+.step-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.step-item:last-child {
+  border-bottom: 0;
+}
+.step-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ink-400);
+}
+.step-item.done .step-icon {
+  color: #16a34a;
+}
+
+/* ---------- Login / Register (split screen) ---------- */
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.auth-brand {
+  display: none;
+  color: #fff;
+  padding: 3rem;
+  background: radial-gradient(900px 500px at 0% 0%, rgba(59, 130, 246, 0.55), transparent 60%),
+    linear-gradient(160deg, var(--brand-700), var(--navy-900));
+}
+.auth-brand .brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: #fff;
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+@media (min-width: 992px) {
+  .auth-shell {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .auth-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="auth-shell">
+  <section class="auth-brand">
+    <a class="brand-link" href="{{ url_for('main.index') }}">
+      <span class="brand-logo"><i class="bi bi-receipt-cutoff"></i></span>
+      <span>{{ app_name }}</span>
+    </a>
+    <div>
+      <h2 class="display-6 fw-bold mb-3">Professional GST invoicing for Indian businesses.</h2>
+      <p class="lead opacity-75 mb-0">
+        Create invoices, track payments and keep your business records in one place.
+      </p>
+    </div>
+    <small class="opacity-50">Secure by design</small>
+  </section>
+
+  <main class="auth-panel">
+    <div class="auth-card">
+      <a class="d-lg-none d-inline-flex align-items-center gap-2 mb-4 text-decoration-none fw-bold text-dark"
+         href="{{ url_for('main.index') }}">
+        <span class="brand-logo"><i class="bi bi-receipt-cutoff"></i></span>
+        <span>{{ app_name }}</span>
+      </a>
+      {% include "_flashes.html" %}
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{# Jo modules abhi bane nahi, unhe link nahi, sirf greyed "Soon" item dikhate hain. #}
+{% macro soon(icon, label) %}
+  <span class="side-link disabled" aria-disabled="true" title="Coming soon">
+    <i class="bi {{ icon }}"></i><span>{{ label }}</span><span class="badge-soon">Soon</span>
+  </span>
+{% endmacro %}
+
+{% set membership = current_user.memberships | first %}
+
+<aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar"
+       aria-label="Main navigation">
+  <div class="offcanvas-header">
+    <button type="button" class="btn-close btn-close-white ms-auto"
+            data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Close"></button>
+  </div>
+
+  <div class="offcanvas-body d-flex flex-column">
+    <a class="side-brand" href="{{ url_for('main.dashboard') }}">
+      <span class="brand-logo"><i class="bi bi-receipt-cutoff"></i></span>
+      <span>{{ app_name }}</span>
+    </a>
+
+    {% if membership %}
+      <div class="side-business">
+        <div class="small opacity-75">Business</div>
+        <div class="fw-semibold text-truncate">{{ membership.business.name }}</div>
+      </div>
+    {% endif %}
+
+    <nav>
+      <div class="side-label">Main</div>
+      <a class="side-link {{ 'active' if request.endpoint == 'main.dashboard' }}"
+         href="{{ url_for('main.dashboard') }}"
+         {% if request.endpoint == 'main.dashboard' %}aria-current="page"{% endif %}>
+        <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
+      </a>
+      {{ soon("bi-receipt", "Invoices") }}
+      {{ soon("bi-people", "Customers") }}
+      {{ soon("bi-box-seam", "Products") }}
+
+      <div class="side-label">Finance</div>
+      {{ soon("bi-cash-coin", "Payments") }}
+      {{ soon("bi-bar-chart-line", "Reports") }}
+
+      <div class="side-label">Account</div>
+      {{ soon("bi-building", "Business profile") }}
+      {{ soon("bi-gear", "Settings") }}
+    </nav>
+  </div>
+</aside>

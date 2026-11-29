@@ -1,6 +1,7 @@
 from flask import Flask
 
 from .config import Config
+from .errors import register_error_handlers
 from .extensions import csrf, db, login_manager, migrate
 
 
@@ -31,5 +32,12 @@ def create_app(config_class=Config):
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+
+    register_error_handlers(app)
+
+    @app.context_processor
+    def inject_globals():
+        # Har template mein {{ app_name }} milega
+        return {"app_name": app.config["APP_NAME"]}
 
     return app

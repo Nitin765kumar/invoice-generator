@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block body %}
+<div class="app-shell">
+  <div class="app-sidebar-col">
+    {% include "_sidebar.html" %}
+  </div>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="btn btn-light d-lg-none" type="button"
+              data-bs-toggle="offcanvas" data-bs-target="#appSidebar"
+              aria-controls="appSidebar" aria-label="Open menu">
+        <i class="bi bi-list fs-5"></i>
+      </button>
+      <div class="topbar-title">{% block page_title %}{% endblock %}</div>
+
+      <div class="dropdown ms-auto">
+        <button class="user-chip dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+          <span class="avatar">{{ current_user.name[:1] | upper }}</span>
+          <span class="d-none d-sm-inline">{{ current_user.name }}</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <li><h6 class="dropdown-header">{{ current_user.email }}</h6></li>
+          <li><hr class="dropdown-divider"></li>
+          <li>
+            <form method="post" action="{{ url_for('auth.logout') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="dropdown-item">
+                <i class="bi bi-box-arrow-right me-2"></i>Log out
+              </button>
+            </form>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="app-content">
+      {% include "_flashes.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

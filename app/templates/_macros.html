@@ -1,8 +1,15 @@
-{% macro render_field(field) %}
+{% macro render_field(field, autocomplete=none, hint=none) %}
   {% set css = "form-control is-invalid" if field.errors else "form-control" %}
   <div class="mb-3">
     {{ field.label(class="form-label") }}
-    {{ field(class=css) }}
+    {% if autocomplete %}
+      {{ field(class=css, autocomplete=autocomplete) }}
+    {% else %}
+      {{ field(class=css) }}
+    {% endif %}
+    {% if hint and not field.errors %}
+      <div class="form-text">{{ hint }}</div>
+    {% endif %}
     {% for error in field.errors %}
       <div class="invalid-feedback d-block">{{ error }}</div>
     {% endfor %}
