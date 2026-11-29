@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h1 class="h4">Dashboard</h1>
+    <p>Welcome, {{ current_user.name }}.</p>
+    <ul>
+      {% for membership in current_user.memberships %}
+        <li>{{ membership.business.name }} ({{ membership.role }})</li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-outline-secondary">Log out</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -20,9 +20,16 @@ def create_app(config_class=Config):
     csrf.init_app(app)
     login_manager.init_app(app)
 
+    # Login zaroori page par bina login aaye to yahan bhejo
+    login_manager.login_view = "auth.login"
+    login_manager.login_message = "Please log in to continue."
+    login_manager.login_message_category = "warning"
+
     from . import models  # noqa: F401  (models register hone ke liye zaroori)
+    from .blueprints.auth import auth_bp
     from .blueprints.main import main_bp
 
     app.register_blueprint(main_bp)
+    app.register_blueprint(auth_bp)
 
     return app

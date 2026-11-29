@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import validates
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from ..extensions import db
+from ..extensions import db, login_manager
 from .mixins import TimestampMixin
 
 
@@ -38,3 +38,12 @@ class User(UserMixin, TimestampMixin, db.Model):
 
     def __repr__(self):
         return f"<User {self.email}>"
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    """Flask-Login har request par session ke user id se user wapas laata hai."""
+    try:
+        return db.session.get(User, int(user_id))
+    except (TypeError, ValueError):
+        return None

@@ -12,6 +12,17 @@ class Config:
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+    # Session aur cookie security
+    SESSION_COOKIE_HTTPONLY = True  # JavaScript cookie nahi padh sakta
+    SESSION_COOKIE_SAMESITE = "Lax"  # dusri site se cookie nahi jati
+    # HTTPS wale production server par .env mein SESSION_COOKIE_SECURE=1 rakhna.
+    SESSION_COOKIE_SECURE = os.environ.get("SESSION_COOKIE_SECURE", "0") == "1"
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Lax"
+
+    # CSRF token 8 ghante tak valid (form khula rahe to bhi error na aaye)
+    WTF_CSRF_TIME_LIMIT = 8 * 60 * 60
+
 
 class TestConfig(Config):
     """Tests ke liye settings: alag test database use hota hai."""
