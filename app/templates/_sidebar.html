@@ -5,8 +5,6 @@
   </span>
 {% endmacro %}
 
-{% set membership = current_user.memberships | first %}
-
 <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar"
        aria-label="Main navigation">
   <div class="offcanvas-header">
@@ -20,10 +18,10 @@
       <span>{{ app_name }}</span>
     </a>
 
-    {% if membership %}
+    {% if current_business %}
       <div class="side-business">
         <div class="small opacity-75">Business</div>
-        <div class="fw-semibold text-truncate">{{ membership.business.name }}</div>
+        <div class="fw-semibold text-truncate">{{ current_business.name }}</div>
       </div>
     {% endif %}
 
@@ -43,7 +41,11 @@
       {{ soon("bi-bar-chart-line", "Reports") }}
 
       <div class="side-label">Account</div>
-      {{ soon("bi-building", "Business profile") }}
+      <a class="side-link {{ 'active' if request.endpoint == 'business.profile' }}"
+         href="{{ url_for('business.profile') }}"
+         {% if request.endpoint == 'business.profile' %}aria-current="page"{% endif %}>
+        <i class="bi bi-building"></i><span>Business profile</span>
+      </a>
       {{ soon("bi-gear", "Settings") }}
     </nav>
   </div>

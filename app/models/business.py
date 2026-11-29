@@ -29,5 +29,17 @@ class Business(TimestampMixin, db.Model):
     def is_deleted(self):
         return self.deleted_at is not None
 
+    @property
+    def is_profile_complete(self):
+        """Invoice banane ke liye jo basic details chahiye, wo bhari hain ya nahi."""
+        required = (
+            self.name,
+            self.address_line1,
+            self.city,
+            self.state_code,
+            self.pincode,
+        )
+        return all(required)
+
     def __repr__(self):
         return f"<Business {self.name}>"

@@ -3,8 +3,6 @@
 {% block page_title %}Dashboard{% endblock %}
 
 {% block content %}
-{% set membership = current_user.memberships | first %}
-
 <div class="mb-4">
   <h1 class="h3 fw-bold mb-1">Welcome, {{ current_user.name.split(' ')[0] }}</h1>
   <p class="text-secondary mb-0">Here is a quick look at your workspace.</p>
@@ -24,14 +22,25 @@
           </div>
         </div>
 
-        <div class="step-item">
-          <i class="bi bi-circle step-icon"></i>
-          <div class="flex-grow-1">
-            <div class="fw-semibold">Complete your business profile</div>
-            <div class="text-secondary small">GSTIN, address and invoice details.</div>
+        {% if current_business and current_business.is_profile_complete %}
+          <div class="step-item done">
+            <i class="bi bi-check-circle-fill step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Complete your business profile</div>
+              <div class="text-secondary small">Your business details are saved.</div>
+            </div>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('business.profile') }}">Review</a>
           </div>
-          <span class="badge text-bg-light border">Coming soon</span>
-        </div>
+        {% else %}
+          <div class="step-item">
+            <i class="bi bi-circle step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Complete your business profile</div>
+              <div class="text-secondary small">GSTIN, address and invoice details.</div>
+            </div>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('business.profile') }}">Complete profile</a>
+          </div>
+        {% endif %}
 
         <div class="step-item">
           <i class="bi bi-circle step-icon"></i>
@@ -58,9 +67,13 @@
     <div class="card">
       <div class="card-body p-4">
         <h2 class="h5 fw-bold mb-3">Your business</h2>
-        {% if membership %}
-          <div class="fw-semibold fs-5">{{ membership.business.name }}</div>
-          <span class="badge text-bg-primary mt-2">{{ membership.role | capitalize }}</span>
+        {% if current_business %}
+          <div class="fw-semibold fs-5">{{ current_business.name }}</div>
+          <span class="badge text-bg-primary mt-2">{{ current_membership.role | capitalize }}</span>
+          {% if current_business.gstin %}
+            <div class="text-secondary small mt-3">GSTIN</div>
+            <div class="fw-semibold">{{ current_business.gstin }}</div>
+          {% endif %}
         {% else %}
           <p class="text-secondary mb-0">No business found.</p>
         {% endif %}

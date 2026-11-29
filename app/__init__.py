@@ -1,4 +1,5 @@
 from flask import Flask
+from flask_login import current_user
 
 from .config import Config
 from .errors import register_error_handlers
@@ -28,16 +29,30 @@ def create_app(config_class=Config):
 
     from . import models  # noqa: F401  (models register hone ke liye zaroori)
     from .blueprints.auth import auth_bp
+    from .blueprints.business import business_bp
     from .blueprints.main import main_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(business_bp)
 
     register_error_handlers(app)
 
     @app.context_processor
     def inject_globals():
-        # Har template mein {{ app_name }} milega
-        return {"app_name": app.config["APP_NAME"]}
+        """Har template mein app_name, current_business aur current_membership milte hain."""
+        from .services.tenant import get_active_membership
+
+        context = {
+            "app_name": app.config["APP_NAME"],
+            "current_membership": None,
+            "current_business": None,
+        }
+        if current_user.is_authenticated:
+            membership = get_active_membership(current_user)
+            if membership is not None:
+                context["current_membership"] = membership
+                context["current_business"] = membership.business
+        return context
 
     return app

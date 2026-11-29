@@ -1,0 +1,72 @@
+{% extends "layouts/app.html" %}
+{% from "_macros.html" import render_field %}
+{% block title %}Business profile · {{ app_name }}{% endblock %}
+{% block page_title %}Business profile{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">Business profile</h1>
+  <p class="text-secondary mb-0">These details appear on your invoices.</p>
+</div>
+
+{% if not can_edit %}
+  <div class="alert alert-info">Only the business owner can edit these details.</div>
+{% endif %}
+
+<form method="post">
+  {{ form.hidden_tag() }}
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Business details</h2>
+      <div class="row">
+        <div class="col-md-8">{{ render_field(form.name) }}</div>
+        <div class="col-md-4">
+          {{ render_field(form.invoice_prefix, hint="Used at the start of every invoice number.") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Tax details</h2>
+      <div class="row">
+        <div class="col-md-6">
+          {{ render_field(form.gstin, hint="15 characters. Leave blank if you are not GST registered.") }}
+        </div>
+        <div class="col-md-6">
+          {{ render_field(form.pan, hint="Optional. Filled from GSTIN if left blank.") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Address</h2>
+      <div class="row">
+        <div class="col-12">{{ render_field(form.address_line1) }}</div>
+        <div class="col-12">{{ render_field(form.address_line2) }}</div>
+        <div class="col-md-5">{{ render_field(form.city) }}</div>
+        <div class="col-md-4">{{ render_field(form.state_code) }}</div>
+        <div class="col-md-3">{{ render_field(form.pincode) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Contact</h2>
+      <div class="row">
+        <div class="col-md-6">{{ render_field(form.phone) }}</div>
+        <div class="col-md-6">{{ render_field(form.email) }}</div>
+      </div>
+    </div>
+  </div>
+
+  {% if can_edit %}
+    <button type="submit" class="btn btn-primary px-4">Save changes</button>
+  {% endif %}
+</form>
+{% endblock %}

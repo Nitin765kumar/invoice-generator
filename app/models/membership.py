@@ -11,6 +11,9 @@ class Role:
     STAFF = "staff"
     ALL = (OWNER, STAFF)
 
+    # Kaun se roles business profile edit kar sakte hain
+    CAN_EDIT_BUSINESS = (OWNER,)
+
 
 class BusinessMember(TimestampMixin, db.Model):
     """Batata hai: kaun sa user, kaun se business ka, kis role mein."""
@@ -45,6 +48,10 @@ class BusinessMember(TimestampMixin, db.Model):
         if value not in Role.ALL:
             raise ValueError(f"Invalid role: {value!r}. Allowed: {Role.ALL}")
         return value
+
+    @property
+    def can_edit_business(self):
+        return self.role in Role.CAN_EDIT_BUSINESS
 
     def __repr__(self):
         return f"<BusinessMember user={self.user_id} business={self.business_id} role={self.role}>"

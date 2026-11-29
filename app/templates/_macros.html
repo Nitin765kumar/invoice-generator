@@ -1,5 +1,6 @@
 {% macro render_field(field, autocomplete=none, hint=none) %}
-  {% set css = "form-control is-invalid" if field.errors else "form-control" %}
+  {% set base = "form-select" if field.type == "SelectField" else "form-control" %}
+  {% set css = base ~ " is-invalid" if field.errors else base %}
   <div class="mb-3">
     {{ field.label(class="form-label") }}
     {% if autocomplete %}
