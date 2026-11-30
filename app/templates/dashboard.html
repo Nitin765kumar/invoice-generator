@@ -42,14 +42,25 @@
           </div>
         {% endif %}
 
-        <div class="step-item">
-          <i class="bi bi-circle step-icon"></i>
-          <div class="flex-grow-1">
-            <div class="fw-semibold">Add your first customer</div>
-            <div class="text-secondary small">Save customer details for faster invoicing.</div>
+        {% if customer_count %}
+          <div class="step-item done">
+            <i class="bi bi-check-circle-fill step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Add your first customer</div>
+              <div class="text-secondary small">{{ customer_count }} customer{{ '' if customer_count == 1 else 's' }} saved.</div>
+            </div>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('customers.index') }}">Manage</a>
           </div>
-          <span class="badge text-bg-light border">Coming soon</span>
-        </div>
+        {% else %}
+          <div class="step-item">
+            <i class="bi bi-circle step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Add your first customer</div>
+              <div class="text-secondary small">Save customer details for faster invoicing.</div>
+            </div>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('customers.new') }}">Add customer</a>
+          </div>
+        {% endif %}
 
         <div class="step-item">
           <i class="bi bi-circle step-icon"></i>

@@ -11,8 +11,12 @@ class Role:
     STAFF = "staff"
     ALL = (OWNER, STAFF)
 
-    # Kaun se roles business profile edit kar sakte hain
-    CAN_EDIT_BUSINESS = (OWNER,)
+    # Kaun sa role kya kar sakta hai. Naya permission yahan ek line mein jodo.
+    PERMISSIONS = {
+        "edit_business": (OWNER,),
+        "manage_customers": (OWNER, STAFF),
+        "archive_customers": (OWNER,),
+    }
 
 
 class BusinessMember(TimestampMixin, db.Model):
@@ -38,7 +42,7 @@ class BusinessMember(TimestampMixin, db.Model):
         nullable=False,
         index=True,
     )
-    role = db.Column(db.String(20), nullable=False)  # jaan-boojhkar koi default nahi
+    role = db.Column(db.String(20), nullable=False)  
 
     business = db.relationship("Business", back_populates="members")
     user = db.relationship("User", back_populates="memberships")
@@ -49,9 +53,13 @@ class BusinessMember(TimestampMixin, db.Model):
             raise ValueError(f"Invalid role: {value!r}. Allowed: {Role.ALL}")
         return value
 
+    def can(self, permission):
+        """Kya is role ko ye permission hai? Galat naam likhne par KeyError (chupchap False nahi)."""
+        return self.role in Role.PERMISSIONS[permission]
+
     @property
     def can_edit_business(self):
-        return self.role in Role.CAN_EDIT_BUSINESS
+        return self.can("edit_business")
 
     def __repr__(self):
         return f"<BusinessMember user={self.user_id} business={self.business_id} role={self.role}>"

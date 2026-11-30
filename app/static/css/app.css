@@ -315,3 +315,33 @@ body {
     justify-content: space-between;
   }
 }
+/* ---------- Tables, pills, pagination, empty state (Step 2A) ---------- */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--brand-600);
+}
+.pagination {
+  --bs-pagination-color: var(--brand-600);
+  --bs-pagination-hover-color: var(--brand-700);
+  --bs-pagination-active-bg: var(--brand-600);
+  --bs-pagination-active-border-color: var(--brand-600);
+}
+.table {
+  --bs-table-bg: transparent;
+}
+.table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-600);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--ink-600);
+}
+.empty-state i {
+  font-size: 2.5rem;
+  color: var(--ink-400);
+}

@@ -30,13 +30,21 @@ def create_app(config_class=Config):
     from . import models  # noqa: F401  (models register hone ke liye zaroori)
     from .blueprints.auth import auth_bp
     from .blueprints.business import business_bp
+    from .blueprints.customers import customers_bp
     from .blueprints.main import main_bp
+    from .services.gst_identifiers import STATE_CODES
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(business_bp)
+    app.register_blueprint(customers_bp)
 
     register_error_handlers(app)
+
+    # Templates mein {{ code | state_name }}: "27" se "Maharashtra"
+    app.add_template_filter(
+        lambda code: STATE_CODES.get(code, code or ""), "state_name"
+    )
 
     @app.context_processor
     def inject_globals():

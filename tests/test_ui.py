@@ -14,6 +14,8 @@ def register(client):
 def test_static_assets_are_served_locally(client):
     paths = [
         "css/app.css",
+        "js/app.js",
+        "js/customer_form.js",
         "vendor/bootstrap/bootstrap.min.css",
         "vendor/bootstrap/bootstrap.bundle.min.js",
         "vendor/bootstrap-icons/bootstrap-icons.min.css",
@@ -51,7 +53,15 @@ def test_unbuilt_modules_are_labelled_and_not_clickable(client):
 
     assert "Soon" in html
     assert 'href="/invoices' not in html
-    assert 'href="/customers' not in html
+    assert 'href="/products' not in html
+
+
+def test_built_modules_are_real_links(client):
+    register(client)
+    html = client.get("/dashboard").get_data(as_text=True)
+
+    assert 'href="/customers/"' in html
+    assert 'href="/business/profile"' in html
 
 
 def test_error_pages_are_branded(client):

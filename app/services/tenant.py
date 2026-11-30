@@ -11,7 +11,7 @@ from flask_login import current_user, login_required
 from sqlalchemy import select
 
 from ..extensions import db
-from ..models import Business, BusinessMember
+from ..models import Business, BusinessMember, Role
 
 
 def get_active_membership(user):
@@ -48,6 +48,24 @@ def business_required(view):
         return view(*args, **kwargs)
 
     return login_required(wrapper)
+
+
+def permission_required(permission):
+    """business_required + role ke paas ye permission honi chahiye, warna 403."""
+    if permission not in Role.PERMISSIONS:
+        # Typo ho to app start hote hi pakda jaye, runtime par nahi
+        raise ValueError(f"Unknown permission: {permission!r}")
+
+    def decorator(view):
+        @wraps(view)
+        def wrapper(*args, **kwargs):
+            if not g.membership.can(permission):
+                abort(403)
+            return view(*args, **kwargs)
+
+        return business_required(wrapper)
+
+    return decorator
 
 
 def scoped_select(model, business):

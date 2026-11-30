@@ -5,6 +5,8 @@
   </span>
 {% endmacro %}
 
+{% set endpoint = request.endpoint or '' %}
+
 <aside class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="appSidebar"
        aria-label="Main navigation">
   <div class="offcanvas-header">
@@ -27,13 +29,17 @@
 
     <nav>
       <div class="side-label">Main</div>
-      <a class="side-link {{ 'active' if request.endpoint == 'main.dashboard' }}"
+      <a class="side-link {{ 'active' if endpoint == 'main.dashboard' }}"
          href="{{ url_for('main.dashboard') }}"
-         {% if request.endpoint == 'main.dashboard' %}aria-current="page"{% endif %}>
+         {% if endpoint == 'main.dashboard' %}aria-current="page"{% endif %}>
         <i class="bi bi-grid-1x2"></i><span>Dashboard</span>
       </a>
       {{ soon("bi-receipt", "Invoices") }}
-      {{ soon("bi-people", "Customers") }}
+      <a class="side-link {{ 'active' if endpoint.startswith('customers.') }}"
+         href="{{ url_for('customers.index') }}"
+         {% if endpoint.startswith('customers.') %}aria-current="page"{% endif %}>
+        <i class="bi bi-people"></i><span>Customers</span>
+      </a>
       {{ soon("bi-box-seam", "Products") }}
 
       <div class="side-label">Finance</div>
@@ -41,9 +47,9 @@
       {{ soon("bi-bar-chart-line", "Reports") }}
 
       <div class="side-label">Account</div>
-      <a class="side-link {{ 'active' if request.endpoint == 'business.profile' }}"
+      <a class="side-link {{ 'active' if endpoint == 'business.profile' }}"
          href="{{ url_for('business.profile') }}"
-         {% if request.endpoint == 'business.profile' %}aria-current="page"{% endif %}>
+         {% if endpoint == 'business.profile' %}aria-current="page"{% endif %}>
         <i class="bi bi-building"></i><span>Business profile</span>
       </a>
       {{ soon("bi-gear", "Settings") }}
