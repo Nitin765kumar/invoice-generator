@@ -53,7 +53,8 @@ def test_unbuilt_modules_are_labelled_and_not_clickable(client):
 
     assert "Soon" in html
     assert 'href="/invoices' not in html
-    assert 'href="/products' not in html
+    assert 'href="/payments' not in html
+    assert 'href="/reports' not in html
 
 
 def test_built_modules_are_real_links(client):
@@ -61,6 +62,7 @@ def test_built_modules_are_real_links(client):
     html = client.get("/dashboard").get_data(as_text=True)
 
     assert 'href="/customers/"' in html
+    assert 'href="/products/"' in html
     assert 'href="/business/profile"' in html
 
 

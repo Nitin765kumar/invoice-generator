@@ -40,7 +40,11 @@
          {% if endpoint.startswith('customers.') %}aria-current="page"{% endif %}>
         <i class="bi bi-people"></i><span>Customers</span>
       </a>
-      {{ soon("bi-box-seam", "Products") }}
+      <a class="side-link {{ 'active' if endpoint.startswith('products.') }}"
+         href="{{ url_for('products.index') }}"
+         {% if endpoint.startswith('products.') %}aria-current="page"{% endif %}>
+        <i class="bi bi-box-seam"></i><span>Products</span>
+      </a>
 
       <div class="side-label">Finance</div>
       {{ soon("bi-cash-coin", "Payments") }}

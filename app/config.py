@@ -1,6 +1,7 @@
 import os
 
 from dotenv import load_dotenv
+from sqlalchemy.pool import NullPool
 
 load_dotenv()  # .env file ki values environment variables mein load karta hai
 
@@ -33,3 +34,7 @@ class TestConfig(Config):
     SECRET_KEY = "test-secret-key"
     WTF_CSRF_ENABLED = False
     SQLALCHEMY_DATABASE_URI = os.environ.get("TEST_DATABASE_URL")
+
+    # Tests mein connection pool nahi: connection kaam khatam hote hi band ho jata hai,
+    # isliye har test ke engine ke connections PostgreSQL ke slots nahi rokte.
+    SQLALCHEMY_ENGINE_OPTIONS = {"poolclass": NullPool}

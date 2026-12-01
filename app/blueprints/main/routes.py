@@ -3,7 +3,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from ...extensions import db
-from ...services import customer_service
+from ...services import customer_service, product_service
 from ...services.tenant import business_required
 from . import main_bp
 
@@ -16,8 +16,11 @@ def index():
 @main_bp.route("/dashboard")
 @business_required
 def dashboard():
-    customer_count = customer_service.count_active_customers(g.business)
-    return render_template("dashboard.html", customer_count=customer_count)
+    return render_template(
+        "dashboard.html",
+        customer_count=customer_service.count_active_customers(g.business),
+        product_count=product_service.count_active_products(g.business),
+    )
 
 
 @main_bp.route("/health")

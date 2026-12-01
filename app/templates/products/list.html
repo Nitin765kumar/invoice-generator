@@ -1,0 +1,134 @@
+{% extends "layouts/app.html" %}
+{% from "_pagination.html" import render_pagination %}
+{% block title %}Products &amp; services · {{ app_name }}{% endblock %}
+{% block page_title %}Products{% endblock %}
+
+{% block content %}
+{% set can_manage = current_membership.can('manage_products') %}
+{% set can_archive = current_membership.can('archive_products') %}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+  <div>
+    <h1 class="h3 fw-bold mb-1">Products &amp; services</h1>
+    <p class="text-secondary mb-0">Items you add to invoices.</p>
+  </div>
+  {% if can_manage and status == 'active' %}
+    <a class="btn btn-primary" href="{{ url_for('products.new') }}">
+      <i class="bi bi-plus-lg me-1"></i>Add item
+    </a>
+  {% endif %}
+</div>
+
+<div class="card mb-3">
+  <div class="card-body p-3">
+    <form method="get" class="row g-2 align-items-center">
+      <input type="hidden" name="status" value="{{ status }}">
+      <div class="col-12 col-md">
+        <input type="search" name="q" value="{{ q }}" maxlength="100" class="form-control"
+               placeholder="Search by name, HSN / SAC or description"
+               aria-label="Search items">
+      </div>
+      <div class="col-6 col-md-auto">
+        <select name="type" class="form-select" aria-label="Filter by type">
+          <option value="" {{ 'selected' if not item_type }}>All types</option>
+          <option value="goods" {{ 'selected' if item_type == 'goods' }}>Goods</option>
+          <option value="service" {{ 'selected' if item_type == 'service' }}>Services</option>
+        </select>
+      </div>
+      <div class="col-auto"><button class="btn btn-primary" type="submit">Search</button></div>
+      {% if q or item_type %}
+        <div class="col-auto">
+          <a class="btn btn-outline-secondary" href="{{ url_for('products.index', status=status) }}">Clear</a>
+        </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item">
+    <a class="nav-link {{ 'active' if status == 'active' }}" href="{{ url_for('products.index') }}">Active</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {{ 'active' if status == 'archived' }}" href="{{ url_for('products.index', status='archived') }}">Archived</a>
+  </li>
+</ul>
+
+<div class="card">
+  {% if pagination.items %}
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="ps-4">Item</th>
+            <th class="d-none d-md-table-cell">HSN / SAC</th>
+            <th class="text-end">Rate</th>
+            <th class="text-end">GST</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in pagination.items %}
+            <tr>
+              <td class="ps-4">
+                <div class="fw-semibold">{{ p.name }}</div>
+                <span class="badge {{ 'text-bg-info' if p.is_service else 'text-bg-light border' }}">
+                  {{ 'Service' if p.is_service else 'Goods' }}
+                </span>
+                {% if p.description %}
+                  <span class="text-secondary small ms-1">{{ p.description | truncate(60) }}</span>
+                {% endif %}
+              </td>
+              <td class="d-none d-md-table-cell font-monospace small">{{ p.hsn_sac or '–' }}</td>
+              <td class="text-end text-nowrap">
+                <div class="fw-semibold">{{ p.rate | inr }}</div>
+                <div class="text-secondary small">per {{ p.unit }}</div>
+              </td>
+              <td class="text-end">{{ p.gst_rate | gst_percent }}</td>
+              <td class="text-end pe-4 text-nowrap">
+                {% if p.is_archived %}
+                  {% if can_archive %}
+                    <form method="post" action="{{ url_for('products.restore', product_id=p.id) }}" class="d-inline">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-sm btn-outline-primary">Restore</button>
+                    </form>
+                  {% endif %}
+                {% else %}
+                  {% if can_manage %}
+                    <a class="btn btn-sm btn-outline-primary" href="{{ url_for('products.edit', product_id=p.id) }}">Edit</a>
+                  {% endif %}
+                  {% if can_archive %}
+                    <form method="post" action="{{ url_for('products.archive', product_id=p.id) }}" class="d-inline"
+                          data-confirm="Archive this item? You can restore it later.">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <button type="submit" class="btn btn-sm btn-outline-secondary">Archive</button>
+                    </form>
+                  {% endif %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <i class="bi bi-box-seam"></i>
+      {% if q or item_type %}
+        <p class="mt-3 mb-0">No items match your search.</p>
+      {% elif status == 'archived' %}
+        <p class="mt-3 mb-0">No archived items.</p>
+      {% else %}
+        <p class="mt-3 mb-3">No products or services yet.</p>
+        {% if can_manage %}
+          <a class="btn btn-primary" href="{{ url_for('products.new') }}">Add your first item</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+<div class="text-secondary small mt-2 text-end">{{ pagination.total }} item{{ '' if pagination.total == 1 else 's' }}</div>
+
+{{ render_pagination(pagination, 'products.index', q=q or None, status=status, type=item_type or None) }}
+{% endblock %}

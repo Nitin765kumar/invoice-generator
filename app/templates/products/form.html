@@ -1,0 +1,46 @@
+{% extends "layouts/app.html" %}
+{% from "_macros.html" import render_field %}
+{% set heading = "Edit item" if product else "Add item" %}
+{% block title %}{{ heading }} · {{ app_name }}{% endblock %}
+{% block page_title %}Products{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+  <h1 class="h3 fw-bold mb-1">{{ heading }}</h1>
+  <p class="text-secondary mb-0">Product or service you add to invoices.</p>
+</div>
+
+<form method="post">
+  {{ form.hidden_tag() }}
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Item details</h2>
+      <div class="row">
+        <div class="col-md-4">{{ render_field(form.item_type) }}</div>
+        <div class="col-md-8">{{ render_field(form.name) }}</div>
+        <div class="col-12">{{ render_field(form.description) }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body p-4">
+      <h2 class="h5 fw-bold mb-3">Pricing and tax</h2>
+      <div class="row">
+        <div class="col-md-3">
+          {{ render_field(form.rate, hint="Price before GST, in rupees.") }}
+        </div>
+        <div class="col-md-3">{{ render_field(form.unit) }}</div>
+        <div class="col-md-3">{{ render_field(form.gst_rate) }}</div>
+        <div class="col-md-3">
+          {{ render_field(form.hsn_sac, hint="Optional. Goods: 4, 6 or 8 digits. Services: 6 digits starting with 99.") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary px-4">Save item</button>
+  <a class="btn btn-outline-secondary ms-2" href="{{ url_for('products.index') }}">Cancel</a>
+</form>
+{% endblock %}

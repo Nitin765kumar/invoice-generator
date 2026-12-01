@@ -62,6 +62,26 @@
           </div>
         {% endif %}
 
+        {% if product_count %}
+          <div class="step-item done">
+            <i class="bi bi-check-circle-fill step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Add your products or services</div>
+              <div class="text-secondary small">{{ product_count }} item{{ '' if product_count == 1 else 's' }} saved.</div>
+            </div>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('products.index') }}">Manage</a>
+          </div>
+        {% else %}
+          <div class="step-item">
+            <i class="bi bi-circle step-icon"></i>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">Add your products or services</div>
+              <div class="text-secondary small">Rates, HSN / SAC codes and GST rates.</div>
+            </div>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('products.new') }}">Add item</a>
+          </div>
+        {% endif %}
+
         <div class="step-item">
           <i class="bi bi-circle step-icon"></i>
           <div class="flex-grow-1">

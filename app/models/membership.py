@@ -16,6 +16,8 @@ class Role:
         "edit_business": (OWNER,),
         "manage_customers": (OWNER, STAFF),
         "archive_customers": (OWNER,),
+        "manage_products": (OWNER, STAFF),
+        "archive_products": (OWNER,),
     }
 
 
@@ -42,7 +44,7 @@ class BusinessMember(TimestampMixin, db.Model):
         nullable=False,
         index=True,
     )
-    role = db.Column(db.String(20), nullable=False)  
+    role = db.Column(db.String(20), nullable=False)  # jaan-boojhkar koi default nahi
 
     business = db.relationship("Business", back_populates="members")
     user = db.relationship("User", back_populates="memberships")

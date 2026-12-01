@@ -32,19 +32,24 @@ def create_app(config_class=Config):
     from .blueprints.business import business_bp
     from .blueprints.customers import customers_bp
     from .blueprints.main import main_bp
+    from .blueprints.products import products_bp
     from .services.gst_identifiers import STATE_CODES
+    from .services.money import format_inr, format_percent
 
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(business_bp)
     app.register_blueprint(customers_bp)
+    app.register_blueprint(products_bp)
 
     register_error_handlers(app)
 
-    # Templates mein {{ code | state_name }}: "27" se "Maharashtra"
+    # Templates mein: {{ code | state_name }}, {{ amount | inr }}, {{ rate | gst_percent }}
     app.add_template_filter(
         lambda code: STATE_CODES.get(code, code or ""), "state_name"
     )
+    app.add_template_filter(format_inr, "inr")
+    app.add_template_filter(format_percent, "gst_percent")
 
     @app.context_processor
     def inject_globals():
