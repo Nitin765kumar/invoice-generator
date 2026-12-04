@@ -58,3 +58,21 @@ tax-inclusive pricing, credit/debit notes, e-invoice.
 - Rule 46 (Tax invoice), CBIC: https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/rules/cgst_rules/active/chapter6/rule46_v1.00.html
 - CBIC Circular 186 (discount aur value of supply): https://cbic-gst.gov.in/pdf/circular-186.pdf
 - GST Council Circular 212/06/2024 (post-sale discount): https://gstcouncil.gov.in/sites/default/files/2024-09/circular-no-212-06-2024.pdf
+
+
+## 5. Invoice numbering (Step 2D)
+
+| # | Rule jo numbering follow karti hai | Source | Status |
+|---|---|---|---|
+| 18 | Number `PREFIX/26-27/0001`, 16 character se zyada nahi, saal mein unique | Rule 46(b) | Confirmed |
+| 19 | Prefix adhiktam 5 character, sequence adhiktam 4 digit (9999), sab prefixes ke liye. Bhar jaye to prefix badalna padta hai (nayi series) | Hamara design | **Design choice** |
+| 20 | Financial year 1 April se 31 March, **invoice ki date** se tay hota hai | Hamara design | **Design choice** |
+| 21 | Har saal April mein series 0001 se dobara | Rule 46(b) ("unique for a financial year") | Verify |
+| 22 | Prefix badalne par nayi series 0001 se shuru, purani apni jagah chalti rehti hai | Rule 46(b) ("one or multiple series") | Verify |
+| 23 | Number gap-free: invoice save na ho to number kisi ko nahi milta | Rule 46(b) ("consecutive") | Verify |
+
+**CA se poochhne wale sawal (numbering)**
+
+12. Purani date (pichhle financial year) ka invoice banaya jaye to wo usi saal ki series mein jata hai. Kya ye theek hai, ya purani date par invoice banana roka jaye?
+13. Mere paas 9999 se zyada invoice ek saal mein ho sakte hain. Kya multiple series (alag prefix) ka tareeka theek hai?
+14. Prefix badalna saal ke beech mein theek hai, ya saal bhar ek hi prefix rakhna chahiye?

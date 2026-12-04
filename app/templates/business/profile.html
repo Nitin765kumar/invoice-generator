@@ -22,8 +22,17 @@
       <div class="row">
         <div class="col-md-8">{{ render_field(form.name) }}</div>
         <div class="col-md-4">
-          {{ render_field(form.invoice_prefix, hint="Used at the start of every invoice number.") }}
+          {{ render_field(form.invoice_prefix, hint="Up to 5 letters, numbers or hyphens.") }}
         </div>
+      </div>
+      <div class="text-secondary small">
+        {% if next_number %}
+          Next invoice number:
+          <span class="fw-semibold font-monospace text-body">{{ next_number }}</span>
+          (with your saved prefix)
+        {% else %}
+          Set a valid invoice prefix (up to 5 letters, numbers or hyphens) to see your next invoice number.
+        {% endif %}
       </div>
     </div>
   </div>

@@ -39,16 +39,18 @@ class BusinessProfileForm(FlaskForm):
         filters=[strip_spaces],
         validators=[DataRequired(), Length(max=150)],
     )
+    # Max 5: invoice number (PREFIX/26-27/0001) 16 character se zyada nahi ho sakta (Rule 46)
     invoice_prefix = StringField(
         "Invoice prefix",
         filters=[strip_upper],
         validators=[
             DataRequired(),
             Regexp(
-                r"^[A-Z0-9-]{1,10}$",
-                message="Use 1 to 10 letters, numbers or hyphens.",
+                r"^[A-Z0-9-]{1,5}$",
+                message="Use 1 to 5 letters, numbers or hyphens.",
             ),
         ],
+        render_kw={"maxlength": 5},
     )
 
     gstin = StringField(
