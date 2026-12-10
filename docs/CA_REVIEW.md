@@ -76,3 +76,23 @@ tax-inclusive pricing, credit/debit notes, e-invoice.
 12. Purani date (pichhle financial year) ka invoice banaya jaye to wo usi saal ki series mein jata hai. Kya ye theek hai, ya purani date par invoice banana roka jaye?
 13. Mere paas 9999 se zyada invoice ek saal mein ho sakte hain. Kya multiple series (alag prefix) ka tareeka theek hai?
 14. Prefix badalna saal ke beech mein theek hai, ya saal bhar ek hi prefix rakhna chahiye?
+
+
+## 6. Invoices (Step 2E-1)
+
+| # | Rule jo invoice follow karta hai | Source | Status |
+|---|---|---|---|
+| 24 | Issue hone par invoice par customer aur supplier ki details us din ki tasveer (snapshot) ke roop mein lock ho jati hain | Rule 46(a), (d) | Verify |
+| 25 | Unregistered customer ko 50,000 ya zyada ke taxable value ka invoice ho to customer ka pata zaroori (nahi to issue nahi hota) | Rule 46(e) | Confirmed (rule padha), threshold ki raashi CA se verify |
+| 26 | Jis business ke paas GSTIN nahi, uske invoice par tax nahi lagta (Bill of Supply) | Rule 49 | Verify |
+| 27 | Issue hua invoice badla nahi ja sakta. Galti ho to credit note (Phase 4) | Aam practice | **Design choice** |
+| 28 | Cancel kiya hua invoice ka number bana rehta hai, kaaran likha jata hai, aur number dobara kisi ko nahi milta | Hamara design | **Design choice** |
+| 29 | Invoice ki date future ki nahi ho sakti. Purani date issue karne par us date ke financial year ki series mein jata hai | Hamara design | **Design choice** |
+| 30 | Place of supply = customer ka state (alag delivery state abhi nahi) | Aam practice | Verify |
+
+**CA se poochhne wale sawal (invoices)**
+
+15. Cancel kab tak allowed hai (GSTR-1 file hone ke baad bhi)? Cancel ke baad kya karna chahiye (credit note ya naya invoice)?
+16. 50,000 wali seema taxable value par hai ya invoice ke kul value par?
+17. Customer ka naam aur pata ke alawa Rule 46(e) mein aur kya zaroori hai (delivery ka pata)?
+18. Free plan ka "mahine mein 5 invoices" hamari product ki seema hai, GST ki nahi. Isse kisi compliance par asar to nahi padega?

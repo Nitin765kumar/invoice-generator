@@ -18,6 +18,8 @@ class Role:
         "archive_customers": (OWNER,),
         "manage_products": (OWNER, STAFF),
         "archive_products": (OWNER,),
+        "manage_invoices": (OWNER, STAFF),
+        "cancel_invoices": (OWNER,),
     }
 
 

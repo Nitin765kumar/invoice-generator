@@ -2,8 +2,19 @@ from ..extensions import db
 from .mixins import TimestampMixin
 
 
+class Plan:
+    """Business ka plan. Mahine ke invoice ki seema isi se tay hoti hai (invoice_service dekho)."""
+
+    FREE = "free"
+    PREMIUM = "premium"
+    ALL = (FREE, PREMIUM)
+
+
 class Business(TimestampMixin, db.Model):
     __tablename__ = "businesses"
+    __table_args__ = (
+        db.CheckConstraint("plan IN ('free', 'premium')", name="plan_valid"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(150), nullable=False)
@@ -17,6 +28,9 @@ class Business(TimestampMixin, db.Model):
     phone = db.Column(db.String(20))
     email = db.Column(db.String(255))
     invoice_prefix = db.Column(db.String(10), nullable=False, default="INV")
+    plan = db.Column(
+        db.String(10), nullable=False, default=Plan.FREE, server_default=Plan.FREE
+    )
 
     # Soft delete: row hatate nahi, bas deleted_at bhar dete hain (retention ke liye).
     deleted_at = db.Column(db.DateTime(timezone=True))
